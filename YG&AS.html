@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YG&AS | برنامج محاسبة وكاشير — 300$ مدى الحياة</title>
+  <meta name="description" content="YG&AS برنامج محاسبة وكاشير متكامل. 300$ دفعة واحدة مدى الحياة بدون تجديد سنوي. يدعم الدولار والليرة اللبنانية، المخزون، الباركود، الموردين، العملاء، الصندوق والأرباح." />
+  <meta name="theme-color" content="#0A1226" />
+
+  <meta property="og:title" content="YG&AS | برنامج محاسبة وكاشير — 300$ مدى الحياة" />
+  <meta property="og:description" content="نظام كاشير ومحاسبة متكامل بـ 300$ دفعة واحدة مدى الحياة بدون تجديد سنوي." />
+  <meta property="og:image" content="IMG-20261222-WA0018.jpg" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="IMG-20261222-WA0018.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-base: #0A1226;
+      --bg-deep: #111C3A;
+      --brand-cyan: #29B6F6;
+      --brand-light: #7DD3FC;
+      --brand-blue: #0284C7;
+      --brand-navy: #1E3A8A;
+      --success: #10B981;
+      --warning: #F59E0B;
+      --danger: #EF4444;
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      --glass-bg: rgba(17, 28, 58, 0.64);
+      --glass-border: rgba(56, 189, 248, 0.22);
+      --shadow-glow: 0 14px 44px rgba(2, 132, 199, 0.28);
+      --gradient-brand: linear-gradient(135deg, #29B6F6 0%, #0284C7 100%);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 85px; }
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: 'Cairo', sans-serif;
+      line-height: 1.7;
+      overflow-x: hidden;
+      position: relative;
+      min-height: 100vh;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -20%;
+      z-index: -2;
+      background:
+        radial-gradient(42% 42% at 15% 18%, rgba(41, 182, 246, 0.26) 0%, transparent 70%),
+        radial-gradient(36% 36% at 85% 22%, rgba(2, 132, 199, 0.30) 0%, transparent 70%),
+        radial-gradient(45% 45% at 50% 92%, rgba(30, 58, 138, 0.52) 0%, transparent 72%),
+        radial-gradient(24% 24% at 80% 80%, rgba(16, 185, 129, 0.12) 0%, transparent 70%);
+      filter: blur(95px);
+      pointer-events: none;
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(circle at 50% 28%, black 0%, transparent 82%);
+      -webkit-mask-image: radial-gradient(circle at 50% 28%, black 0%, transparent 82%);
+      pointer-events: none;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; }
+
+    .top-bar {
+      background: rgba(10, 18, 38, 0.86);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.12);
+      font-size: 0.84rem;
+      padding: 8px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .top-group { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+    .top-group a {
+      color: var(--text-muted);
+      display: inline-flex; align-items: center; gap: 6px;
+      transition: color 0.2s; font-size: 0.84rem;
+      touch-action: manipulation;
+    }
+    .top-group a:hover { color: var(--brand-light); }
+    .top-group svg { width: 15px; height: 15px; stroke: var(--brand-cyan); fill: none; stroke-width: 2; pointer-events: none; }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(10, 18, 38, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.15);
+      padding: 10px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-logo-wrap {
+      width: 44px; height: 44px; border-radius: 13px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      display: grid; place-items: center;
+      box-shadow: 0 0 18px rgba(41, 182, 246, 0.32);
+      overflow: hidden; padding: 3px; flex-shrink: 0;
+    }
+    .brand-logo-wrap img { width: 100%; height: 100%; object-fit: contain; border-radius: 9px; }
+    .brand-name { font-weight: 900; font-size: 1.18rem; letter-spacing: 0.4px; display: block; line-height: 1.1; }
+    .brand-sub { font-size: 0.7rem; color: var(--brand-light); font-weight: 600; display: block; }
+
+    .nav-links { display: flex; gap: 16px; align-items: center; list-style: none; }
+    .nav-links a {
+      color: var(--text-muted); font-weight: 700; font-size: 0.92rem;
+      transition: color 0.2s; padding: 4px 2px; position: relative;
+      touch-action: manipulation;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--text-main); }
+    .nav-links a.active::after {
+      content: ""; position: absolute; inset-inline: 0; bottom: -4px;
+      height: 2px; border-radius: 2px; background: var(--gradient-brand);
+    }
+
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .menu-btn {
+      background: rgba(41, 182, 246, 0.12);
+      border: 1px solid rgba(125, 211, 252, 0.32);
+      color: var(--text-main);
+      padding: 8px 13px; border-radius: 12px;
+      font-weight: 800; cursor: pointer;
+      display: none; align-items: center; gap: 6px;
+      transition: all 0.2s; font-size: 0.86rem;
+      touch-action: manipulation;
+    }
+    .menu-btn:hover { background: rgba(41, 182, 246, 0.24); border-color: var(--brand-cyan); }
+    .menu-btn svg { width: 19px; height: 19px; stroke: var(--brand-light); fill: none; stroke-width: 2.2; pointer-events: none; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 20px; border-radius: 13px; font-weight: 800; font-size: 0.93rem;
+      cursor: pointer; border: none;
+      transition: all 0.25s ease; white-space: nowrap;
+      touch-action: manipulation;
+    }
+    .btn svg { width: 18px; height: 18px; flex-shrink: 0; pointer-events: none; }
+    .btn-primary { background: var(--gradient-brand); color: #fff; box-shadow: 0 10px 26px rgba(41, 182, 246, 0.36); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(41, 182, 246, 0.52); }
+    .btn-whatsapp { background: linear-gradient(135deg, #10B981 0%, #059669 100%); color: #fff; box-shadow: 0 10px 26px rgba(16, 185, 129, 0.34); }
+    .btn-whatsapp:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(16, 185, 129, 0.52); }
+    .btn-glass { background: rgba(17, 28, 58, 0.65); border: 1px solid rgba(125, 211, 252, 0.3); color: var(--text-main); }
+    .btn-glass:hover { border-color: var(--brand-cyan); background: rgba(41, 182, 246, 0.14); transform: translateY(-2px); }
+
+    .mobile-menu {
+      display: none; position: fixed; inset: 0; z-index: 250;
+      background: rgba(6, 12, 28, 0.95); backdrop-filter: blur(18px);
+      padding: 80px 24px 30px; flex-direction: column; gap: 10px;
+      overflow-y: auto;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      color: var(--text-main); font-weight: 800; font-size: 1.08rem;
+      padding: 14px 16px; border-radius: 14px;
+      background: rgba(17, 28, 58, 0.65); border: 1px solid rgba(56, 189, 248, 0.18);
+      touch-action: manipulation;
+    }
+    .mobile-close {
+      position: absolute; top: 18px; inset-inline-end: 20px;
+      width: 42px; height: 42px; border-radius: 12px;
+      background: rgba(41, 182, 246, 0.16);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      color: #fff; font-size: 1.25rem; cursor: pointer;
+      touch-action: manipulation;
+    }
+    body.menu-open .fab-group { opacity: 0; pointer-events: none; }
+
+    .container { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 5%; }
+
+    .hero {
+      padding: 60px 0 42px;
+      display: grid; grid-template-columns: 1.1fr 0.9fr;
+      gap: 40px; align-items: center;
+    }
+    .badge-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(41, 182, 246, 0.12);
+      border: 1px solid rgba(125, 211, 252, 0.3);
+      color: var(--brand-light); font-weight: 700; font-size: 0.82rem; margin-bottom: 16px;
+    }
+    .hero h1 { font-size: clamp(2rem, 4vw, 3.15rem); font-weight: 900; line-height: 1.25; margin-bottom: 14px; }
+    .grad-text {
+      background: linear-gradient(90deg, #BAE6FD, #29B6F6, #38BDF8);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero p { color: var(--text-muted); font-size: 1.04rem; margin-bottom: 24px; max-width: 560px; }
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+
+    .price-highlight {
+      display: inline-flex; align-items: center; gap: 12px;
+      padding: 12px 18px; border-radius: 16px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.42);
+      margin-bottom: 20px;
+    }
+    .price-highlight strong { font-size: 1.35rem; color: #6EE7B7; font-weight: 900; }
+    .price-highlight span { font-size: 0.86rem; color: var(--text-main); font-weight: 700; }
+
+    .hero-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .stat-card {
+      background: var(--glass-bg); border: 1px solid var(--glass-border);
+      border-radius: 14px; padding: 12px 8px; text-align: center; backdrop-filter: blur(12px);
+    }
+    .stat-num { font-size: 1.12rem; font-weight: 900; color: var(--brand-light); }
+    .stat-label { font-size: 0.74rem; color: var(--text-muted); }
+
+    .hero-visual { display: grid; place-items: center; position: relative; }
+    .logo-glow-ring {
+      width: 255px; height: 255px; border-radius: 50%; padding: 12px;
+      background: radial-gradient(circle, rgba(41, 182, 246, 0.32) 0%, rgba(2, 132, 199, 0.1) 55%, transparent 75%);
+      border: 1px solid rgba(125, 211, 252, 0.32);
+      box-shadow: 0 0 64px rgba(41, 182, 246, 0.38), inset 0 0 32px rgba(41, 182, 246, 0.22);
+      display: grid; place-items: center;
+      animation: floatLogo 5s ease-in-out infinite;
+    }
+    .logo-glow-ring img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+    @keyframes floatLogo { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+    .section { padding: 60px 0; }
+    .section-head { text-align: center; max-width: 680px; margin: 0 auto 36px; }
+    .section-tag {
+      display: inline-block; font-size: 0.78rem; font-weight: 800;
+      color: var(--brand-light); letter-spacing: 0.6px; margin-bottom: 8px;
+      padding: 4px 13px; border-radius: 999px;
+      background: rgba(41, 182, 246, 0.12); border: 1px solid rgba(125, 211, 252, 0.25);
+    }
+    .section-head h2 { font-size: clamp(1.6rem, 2.8vw, 2.3rem); font-weight: 900; margin-bottom: 8px; }
+    .section-head p { color: var(--text-muted); font-size: 0.96rem; }
+
+    .icon-badge {
+      width: 60px; height: 60px; border-radius: 17px;
+      display: grid; place-items: center; position: relative;
+      background: linear-gradient(145deg, rgba(41,182,246,0.22), rgba(17,28,58,0.72));
+      border: 1px solid rgba(125, 211, 252, 0.38);
+      box-shadow: 0 10px 28px rgba(2, 132, 199, 0.26), inset 0 1px 0 rgba(255,255,255,0.28);
+      backdrop-filter: blur(14px); transition: all .3s ease; overflow: hidden; flex-shrink: 0;
+    }
+    .icon-badge::before {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(120deg, rgba(255,255,255,0.26), transparent 48%);
+      opacity: .6; pointer-events: none;
+    }
+    .icon-badge svg {
+      width: 28px; height: 28px; stroke: url(#cyanGrad);
+      filter: drop-shadow(0 0 6px rgba(41, 182, 246, 0.6));
+      position: relative; z-index: 1; fill: none; stroke-width: 1.9;
+      stroke-linecap: round; stroke-linejoin: round; pointer-events: none;
+    }
+    .feature-card:hover .icon-badge, .simple-card:hover .icon-badge, .contact-item:hover .icon-badge {
+      transform: translateY(-3px) scale(1.04); border-color: rgba(41, 182, 246, 0.85);
+    }
+
+    .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .feature-card {
+      background: var(--glass-bg); border: 1px solid var(--glass-border);
+      border-radius: var(--radius); padding: 22px;
+      backdrop-filter: blur(16px); transition: all 0.28s ease;
+    }
+    .feature-card:hover { transform: translateY(-5px); border-color: rgba(41, 182, 246, 0.6); box-shadow: var(--shadow-glow); }
+    .feature-card h3 { font-size: 1.05rem; font-weight: 800; margin: 14px 0 6px; }
+    .feature-card p { color: var(--text-muted); font-size: 0.88rem; }
+
+    .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .simple-card {
+      background: var(--glass-bg); border: 1px solid var(--glass-border);
+      border-radius: var(--radius); padding: 20px; text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+    }
+    .simple-card h4 { font-size: 0.98rem; font-weight: 800; }
+    .simple-card p { font-size: 0.84rem; color: var(--text-muted); }
+    .step-index {
+      font-size: 0.74rem; font-weight: 900; color: var(--brand-light);
+      background: rgba(41, 182, 246, 0.14); border: 1px solid rgba(125, 211, 252, 0.3);
+      padding: 3px 10px; border-radius: 999px;
+    }
+
+    .filter-bar { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 26px; }
+    .filter-btn {
+      background: rgba(17, 28, 58, 0.65);
+      border: 1px solid rgba(125, 211, 252, 0.22);
+      color: var(--text-muted); padding: 8px 15px; border-radius: 999px;
+      font-weight: 700; font-size: 0.84rem; cursor: pointer;
+      transition: all 0.2s; touch-action: manipulation;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--gradient-brand); color: #fff; border-color: transparent;
+      box-shadow: 0 6px 20px rgba(41, 182, 246, 0.35);
+    }
+    .screens-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .screen-card {
+      background: var(--glass-bg); border: 1px solid var(--glass-border);
+      border-radius: var(--radius); overflow: hidden;
+      backdrop-filter: blur(16px); transition: all 0.28s;
+      display: flex; flex-direction: column;
+    }
+    .screen-card:hover { transform: translateY(-4px); border-color: rgba(41, 182, 246, 0.68); box-shadow: 0 16px 42px rgba(41, 182, 246, 0.24); }
+    .screen-media {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #0c2558;
+      overflow: hidden;
+    }
+    .screen-media img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.4s ease; display: block; cursor: pointer;
+      touch-action: manipulation;
+    }
+    .screen-card:hover .screen-media img { transform: scale(1.03); }
+    .screen-cat-tag {
+      position: absolute; top: 10px; inset-inline-start: 10px;
+      background: rgba(10, 18, 38, 0.84);
+      border: 1px solid rgba(125, 211, 252, 0.38);
+      color: var(--brand-light); font-size: 0.7rem; font-weight: 800;
+      padding: 3px 10px; border-radius: 999px;
+      backdrop-filter: blur(6px);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .screen-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .screen-body h3 { font-size: 1.02rem; font-weight: 800; line-height: 1.4; }
+    .screen-body p { color: var(--text-muted); font-size: 0.86rem; }
+    .screen-highlights { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
+    .chip {
+      font-size: 0.72rem; padding: 3px 9px; border-radius: 999px;
+      background: rgba(41, 182, 246, 0.12); border: 1px solid rgba(125, 211, 252, 0.2);
+      color: #BAE6FD; font-weight: 600;
+    }
+    .fallback-preview {
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 8px; padding: 16px; text-align: center;
+      background: radial-gradient(circle at 50% 30%, rgba(41,182,246,0.25), transparent 65%), linear-gradient(135deg, #0A1226, #162652);
+      color: var(--brand-light); font-weight: 800;
+    }
+
+    .guide-box {
+      background: var(--glass-bg); border: 1px solid var(--glass-border);
+      border-radius: 24px; padding: 24px; backdrop-filter: blur(16px);
+    }
+    .guide-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+    .guide-tab {
+      background: rgba(10, 18, 38, 0.65);
+      border: 1px solid rgba(125, 211, 252, 0.22);
+      color: var(--text-muted); padding: 9px 15px; border-radius: 12px;
+      font-weight: 700; font-size: 0.86rem; cursor: pointer;
+      transition: all 0.2s; touch-action: manipulation;
+    }
+    .guide-tab.active { background: var(--gradient-brand); color: #fff; border-color: transparent; }
+    .guide-content { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .guide-step {
+      background: rgba(10, 18, 38, 0.55);
+      border: 1px solid rgba(125, 211, 252, 0.15);
+      border-radius: 14px; padding: 14px 16px;
+      display: flex; gap: 12px; align-items: flex-start;
+    }
+    .step-num {
+      width: 30px; height: 30px; border-radius: 9px;
+      background: rgba(41, 182, 246, 0.2);
+      border: 1px solid rgba(125, 211, 252, 0.38);
+      color: var(--brand-light); font-weight: 900;
+      display: grid; place-items: center; flex-shrink: 0; font-size: 0.86rem;
+    }
+    .guide-step h4 { font-size: 0.94rem; margin-bottom: 2px; }
+    .guide-step p { font-size: 0.83rem; color: var(--text-muted); }
+
+    .lifetime-wrap {
+      display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 24px; align-items: center;
+      background: linear-gradient(145deg, rgba(41, 182, 246, 0.16), rgba(17, 28, 58, 0.8));
+      border: 1px solid rgba(41, 182, 246, 0.45);
+      border-radius: 26px; padding: 34px;
+      box-shadow: 0 20px 60px rgba(2, 132, 199, 0.26);
+      backdrop-filter: blur(18px);
+    }
+    .lifetime-badge {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6EE7B7; font-weight: 800; font-size: 0.82rem;
+      padding: 5px 13px; border-radius: 999px; margin-bottom: 14px;
+    }
+    .lifetime-wrap h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 900; margin-bottom: 8px; }
+    .lifetime-wrap p { color: var(--text-muted); font-size: 0.94rem; margin-bottom: 18px; }
+    .lifetime-price { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+    .lifetime-price .amount {
+      font-size: clamp(2.4rem, 5vw, 3.4rem); font-weight: 900; color: #BAE6FD;
+      line-height: 1; text-shadow: 0 0 26px rgba(41, 182, 246, 0.45);
+    }
+    .lifetime-price .sub { font-size: 0.92rem; color: #6EE7B7; font-weight: 800; }
+    .price-box {
+      background: rgba(10, 18, 38, 0.62);
+      border: 1px solid rgba(125, 211, 252, 0.22);
+      border-radius: 20px; padding: 22px;
+    }
+    .price-box h3 { font-size: 1rem; font-weight: 800; margin-bottom: 14px; color: var(--brand-light); }
+    .price-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .price-list li { display: flex; align-items: center; gap: 9px; font-size: 0.89rem; }
+    .price-list svg { width: 17px; height: 17px; stroke: var(--success); fill: none; stroke-width: 2.5; flex-shrink: 0; }
+
+    .contact-wrap { max-width: 860px; margin: 0 auto; }
+    .contact-card {
+      background: var(--glass-bg); border: 1px solid var(--glass-border);
+      border-radius: 22px; padding: 22px; backdrop-filter: blur(16px);
+    }
+    .contact-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 13px 14px; border-radius: 15px;
+      background: rgba(10, 18, 38, 0.55);
+      border: 1px solid rgba(125, 211, 252, 0.15);
+      margin-bottom: 10px; flex-wrap: wrap;
+    }
+    .contact-item:last-child { margin-bottom: 0; }
+    .contact-item-info { display: flex; align-items: center; gap: 10px; }
+    .contact-item strong { display: block; font-size: 0.92rem; }
+    .contact-item span { font-size: 0.82rem; color: var(--text-muted); direction: ltr; display: inline-block; }
+    .contact-actions { display: flex; gap: 7px; flex-wrap: wrap; }
+    .contact-actions .btn { min-height: 40px; padding: 8px 14px; font-size: 0.82rem; }
+
+    footer {
+      border-top: 1px solid rgba(56, 189, 248, 0.15);
+      background: rgba(10, 18, 38, 0.85);
+      padding: 32px 0 26px; margin-top: 30px;
+    }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
+    .footer-copy { color: var(--text-muted); font-size: 0.84rem; }
+    .footer-links { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.86rem; color: var(--text-muted); }
+    .footer-links a:hover { color: var(--brand-light); }
+    .footer-links a { touch-action: manipulation; }
+
+    .fab-group {
+      position: fixed; bottom: 22px; right: 22px; z-index: 200;
+      display: flex; flex-direction: column; gap: 10px; align-items: center;
+      transition: opacity 0.2s;
+    }
+    .fab {
+      width: 54px; height: 54px; border-radius: 50%;
+      display: grid; place-items: center; cursor: pointer; border: none;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.4);
+      transition: transform 0.25s;
+      touch-action: manipulation;
+    }
+    .fab:hover { transform: scale(1.08); }
+    .fab-wa { background: linear-gradient(135deg, #10B981, #059669); box-shadow: 0 10px 28px rgba(16, 185, 129, 0.52); }
+    .fab-top { background: rgba(41, 182, 246, 0.22); border: 1px solid rgba(125, 211, 252, 0.4); opacity: 0; pointer-events: none; transition: opacity 0.25s; }
+    .fab-top.show { opacity: 1; pointer-events: auto; }
+    .fab svg { width: 26px; height: 26px; stroke: #fff; fill: none; stroke-width: 2; pointer-events: none; }
+
+    .toast {
+      position: fixed; bottom: 26px; left: 26px; z-index: 600;
+      background: rgba(16, 185, 129, 0.95); color: #fff;
+      padding: 11px 18px; border-radius: 12px; font-weight: 800; font-size: 0.9rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      transform: translateY(20px); opacity: 0; pointer-events: none; transition: all 0.3s;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    .modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(5, 10, 24, 0.88);
+      backdrop-filter: blur(14px);
+      z-index: 500; display: none; place-items: center; padding: 18px;
+    }
+    .modal-overlay.open { display: grid; }
+    .modal-box {
+      background: #0E1933;
+      border: 1px solid rgba(125, 211, 252, 0.36);
+      border-radius: 20px; max-width: 960px; width: 100%;
+      overflow: hidden; box-shadow: 0 24px 70px rgba(0,0,0,0.7);
+    }
+    .modal-img-wrap { position: relative; background: #060d1f; max-height: 65vh; display: grid; place-items: center; }
+    .modal-img-wrap img { max-width: 100%; max-height: 65vh; object-fit: contain; }
+    .modal-close {
+      position: absolute; top: 12px; inset-inline-end: 12px;
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(10, 18, 38, 0.85);
+      border: 1px solid rgba(125, 211, 252, 0.4);
+      color: #fff; font-size: 1.1rem; cursor: pointer;
+      touch-action: manipulation;
+    }
+    .modal-info { padding: 18px 22px; }
+    .modal-info h3 { font-size: 1.12rem; margin-bottom: 6px; color: var(--brand-light); }
+    .modal-info p { color: var(--text-muted); font-size: 0.9rem; }
+
+    @media (max-width: 1024px) {
+      .hero, .lifetime-wrap { grid-template-columns: 1fr; }
+      .hero { text-align: center; }
+      .hero p { margin-inline: auto; }
+      .price-highlight { justify-content: center; }
+      .features-grid { grid-template-columns: 1fr 1fr; }
+      .steps-grid { grid-template-columns: 1fr 1fr; }
+      .screens-grid, .guide-content { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .menu-btn { display: inline-flex; }
+    }
+    @media (max-width: 640px) {
+      .features-grid, .steps-grid { grid-template-columns: 1fr; }
+      .hero-stats { grid-template-columns: 1fr 1fr; }
+      .lifetime-wrap { padding: 24px 18px; }
+      .nav-actions .btn-whatsapp { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <linearGradient id="cyanGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="24" y2="24">
+        <stop offset="0%" stop-color="#BAE6FD"/>
+        <stop offset="45%" stop-color="#29B6F6"/>
+        <stop offset="100%" stop-color="#0284C7"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- الشريط العلوي -->
+  <div class="top-bar">
+    <div class="top-group">
+      <a href="tel:+9613018792">
+        <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span dir="ltr">+961 3 018 792</span>
+      </a>
+      <a href="https://wa.me/9613018792" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        <span>واتساب مباشر</span>
+      </a>
+    </div>
+    <div class="top-group">
+      <a href="https://instagram.com/ygas2026" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.5" y2="6.5"/></svg>
+        <span dir="ltr">@ygas2026</span>
+      </a>
+      <span>دعم بالعربي • دولار وليرة لبنانية</span>
+    </div>
+  </div>
+
+  <!-- النافبار -->
+  <nav class="navbar">
+    <a href="#home" class="brand">
+      <div class="brand-logo-wrap">
+        <img src="IMG-20261222-WA0018.jpg" alt="YG&AS" onerror="loadLogoFallback(this)">
+      </div>
+      <div>
+        <span class="brand-name">YG&AS</span>
+        <span class="brand-sub">برامج المحاسبة والكاشير</span>
+      </div>
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" class="nav-link active">الرئيسية</a></li>
+      <li><a href="#features" class="nav-link">المميزات</a></li>
+      <li><a href="#screens" class="nav-link">الشاشات (20)</a></li>
+      <li><a href="#guide" class="nav-link">دليل الاستخدام</a></li>
+      <li><a href="#pricing" class="nav-link">السعر</a></li>
+      <li><a href="#contact" class="nav-link">تواصل</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button class="menu-btn" onclick="openMenu()" aria-label="القائمة">
+        <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <a href="https://wa.me/9613018792" target="_blank" rel="noopener" class="btn btn-whatsapp">
+        <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        <span>واتساب</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- قائمة الموبايل -->
+  <div class="mobile-menu" id="mobileMenu" onclick="if(event.target===this)closeMenu()">
+    <button class="mobile-close" onclick="closeMenu()">✕</button>
+    <a href="#home" onclick="closeMenu()">الرئيسية</a>
+    <a href="#features" onclick="closeMenu()">المميزات</a>
+    <a href="#screens" onclick="closeMenu()">الشاشات (20)</a>
+    <a href="#guide" onclick="closeMenu()">دليل الاستخدام</a>
+    <a href="#pricing" onclick="closeMenu()">السعر</a>
+    <a href="#contact" onclick="closeMenu()">تواصل</a>
+  </div>
+
+  <!-- الـ Hero -->
+  <header id="home" class="container hero">
+    <div>
+      <div class="badge-pill">✨ نظام محاسبة وكاشير متكامل — سهل وسريع</div>
+      <h1><span class="grad-text">YG&AS</span><br>برنامج إدارة محلك وكاشيرك بكل بساطة</h1>
+      <p>بيع سريع، مخزون وباركود، موردين، عملاء وذمم، مرتجعات، صندوق، نسخ احتياطي، وأرباح — كله بواجهة عربية واضحة وسهلة، تدعم الدولار والليرة اللبنانية.</p>
+
+      <div class="price-highlight">
+        <strong>$300</strong>
+        <span>دفعة واحدة • مدى الحياة • بدون تجديد سنوي</span>
+      </div>
+
+      <div class="hero-btns">
+        <a href="#screens" class="btn btn-primary" onclick="scrollToScreens(event)">استعرض 20 شاشة</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-card"><div class="stat-num">20</div><div class="stat-label">شاشة متكاملة</div></div>
+        <div class="stat-card"><div class="stat-num">AR</div><div class="stat-label">واجهة عربية</div></div>
+        <div class="stat-card"><div class="stat-num">$ / ل.ل</div><div class="stat-label">دولار وليرة</div></div>
+        <div class="stat-card"><div class="stat-num">∞</div><div class="stat-label">مدى الحياة</div></div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="logo-glow-ring">
+        <img src="IMG-20261222-WA0018.jpg" alt="YG&AS" onerror="loadLogoFallback(this, true)">
+      </div>
+    </div>
+  </header>
+
+  <!-- كيف تبدأ -->
+  <section class="container section" style="padding-top:10px">
+    <div class="section-head">
+      <span class="section-tag">كيف تبدأ؟</span>
+      <h2>4 خطوات بسيطة وتشتغل</h2>
+    </div>
+    <div class="steps-grid" id="stepsGrid"></div>
+  </section>
+
+  <!-- المميزات -->
+  <section id="features" class="container section">
+    <div class="section-head">
+      <span class="section-tag">المميزات</span>
+      <h2>كل شي تحتاجه بمحل واحد</h2>
+      <p>واجهة سهلة، بدون تعقيد، وسريعة بالاستخدام اليومي.</p>
+    </div>
+    <div class="features-grid" id="featuresGrid"></div>
+  </section>
+
+  <!-- الـ 20 شاشة -->
+  <section id="screens" class="container section">
+    <div class="section-head">
+      <span class="section-tag">شاشات البرنامج (20)</span>
+      <h2>شاهد البرنامج بعينك</h2>
+      <p>اختر القسم أو اضغط على أي شاشة لتكبيرها وقراءة شرحها.</p>
+    </div>
+    <div class="filter-bar" id="filterBar"></div>
+    <div class="screens-grid" id="screensGrid"></div>
+  </section>
+
+  <!-- دليل الاستخدام -->
+  <section id="guide" class="container section">
+    <div class="section-head">
+      <span class="section-tag">دليل الاستخدام</span>
+      <h2>شرح مبسط خطوة بخطوة</h2>
+      <p>اختر القسم اللي بدك تتعلمه.</p>
+    </div>
+    <div class="guide-box">
+      <div class="guide-tabs" id="guideTabs"></div>
+      <div class="guide-content" id="guideContent"></div>
+    </div>
+  </section>
+
+  <!-- السعر -->
+  <section id="pricing" class="container section">
+    <div class="section-head">
+      <span class="section-tag">السعر</span>
+      <h2>سعر واحد واضح وبس</h2>
+      <p>بدون باقات معقدة وبدون أي تجديد سنوي.</p>
+    </div>
+
+    <div class="lifetime-wrap">
+      <div>
+        <div class="lifetime-badge">✅ مدى الحياة — بدون تجديد سنوي</div>
+        <h2>البرنامج كامل بـ $300 دفعة واحدة</h2>
+        <p>تشتري البرنامج مرة واحدة وتضل تستخدمه مدى الحياة. يشمل التركيب والتدريب وضبط الإعدادات الأساسية للمحل.</p>
+        <div class="lifetime-price">
+          <span class="amount">$300</span>
+          <span class="sub">دفعة واحدة فقط</span>
+        </div>
+      </div>
+
+      <div class="price-box">
+        <h3>شو بيشمل البرنامج؟</h3>
+        <ul class="price-list" id="lifeFeatures"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- التواصل -->
+  <section id="contact" class="container section">
+    <div class="section-head">
+      <span class="section-tag">تواصل معنا</span>
+      <h2>جاهز تبدأ؟ احكي معنا</h2>
+      <p>اتصل، راسلنا على واتساب، أو تابعنا على إنستغرام.</p>
+    </div>
+
+    <div class="contact-wrap">
+      <div class="contact-card">
+        <h3 style="margin-bottom:14px">قنوات التواصل المباشرة</h3>
+
+        <!-- الرقم الأساسي -->
+        <div class="contact-item">
+          <div class="contact-item-info">
+            <div class="icon-badge" style="width:46px;height:46px;border-radius:13px">
+              <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            </div>
+            <div>
+              <strong>الرقم الأساسي — واتساب واتصال</strong>
+              <span>+961 3 018 792</span>
+            </div>
+          </div>
+          <div class="contact-actions">
+            <a href="https://wa.me/9613018792" target="_blank" rel="noopener" class="btn btn-whatsapp">واتساب</a>
+            <a href="tel:+9613018792" class="btn btn-glass">اتصال</a>
+            <button type="button" onclick="copyText('+9613018792')" class="btn btn-glass">نسخ</button>
+          </div>
+        </div>
+
+        <!-- الرقم الثاني -->
+        <div class="contact-item">
+          <div class="contact-item-info">
+            <div class="icon-badge" style="width:46px;height:46px;border-radius:13px">
+              <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div>
+              <strong>الرقم الثاني — واتساب واتصال</strong>
+              <span>+961 81 021 903</span>
+            </div>
+          </div>
+          <div class="contact-actions">
+            <a href="https://wa.me/96181021903" target="_blank" rel="noopener" class="btn btn-whatsapp">واتساب</a>
+            <a href="tel:+96181021903" class="btn btn-glass">اتصال</a>
+          </div>
+        </div>
+
+        <!-- إنستغرام -->
+        <div class="contact-item">
+          <div class="contact-item-info">
+            <div class="icon-badge" style="width:46px;height:46px;border-radius:13px">
+              <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.5" y2="6.5"/></svg>
+            </div>
+            <div>
+              <strong>إنستغرام الشركة</strong>
+              <span>@ygas2026</span>
+            </div>
+          </div>
+          <div class="contact-actions">
+            <a href="https://instagram.com/ygas2026" target="_blank" rel="noopener" class="btn btn-primary">متابعة</a>
+            <a href="https://ig.me/m/ygas2026" target="_blank" rel="noopener" class="btn btn-glass">رسالة دايركت</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- الفوتر -->
+  <footer>
+    <div class="container footer-inner">
+      <a href="#home" class="brand">
+        <div class="brand-logo-wrap" style="width:38px;height:38px">
+          <img src="IMG-20261222-WA0018.jpg" alt="YG&AS" onerror="loadLogoFallback(this)">
+        </div>
+        <div>
+          <span class="brand-name" style="font-size:1rem">YG&AS</span>
+          <span class="brand-sub">برامج المحاسبة والكاشير</span>
+        </div>
+      </a>
+
+      <div class="footer-links">
+        <a href="#features">المميزات</a>
+        <a href="#screens">الشاشات (20)</a>
+        <a href="#guide">دليل الاستخدام</a>
+        <a href="#pricing">السعر</a>
+        <a href="#contact">تواصل</a>
+      </div>
+
+      <div class="footer-copy">© 2026 YG&AS • جميع الحقوق محفوظة • $300 مدى الحياة</div>
+    </div>
+  </footer>
+
+  <!-- الأزرار العائمة -->
+  <div class="fab-group">
+    <button class="fab fab-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="رجوع للأعلى">
+      <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+    </button>
+    <a href="https://wa.me/9613018792" target="_blank" rel="noopener" class="fab fab-wa" aria-label="واتساب">
+      <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    </a>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <div class="modal-overlay" id="lightbox" onclick="closeLightbox(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="modal-img-wrap">
+        <img id="lbImg" src="" alt="">
+        <button class="modal-close" onclick="closeLightbox()">✕</button>
+      </div>
+      <div class="modal-info">
+        <h3 id="lbTitle"></h3>
+        <p id="lbDesc"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function loadLogoFallback(imgEl, isHero = false) {
+      if (!imgEl.dataset.tried) {
+        imgEl.dataset.tried = "1";
+        imgEl.src = "IMG-20261222-WA0018.jpg";
+        return;
+      }
+      if (isHero) {
+        imgEl.parentElement.innerHTML = '<div style="font-size:2.2rem;font-weight:900;color:#29B6F6">YG&AS</div>';
+      } else {
+        imgEl.style.display = "none";
+      }
+    }
+
+    function scrollToScreens(e) {
+      e.preventDefault();
+      const el = document.getElementById("screens");
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      closeMenu();
+    }
+
+    const stepsData = [
+      { t: "تواصل معنا", d: "راسلنا على واتساب أو اتصل بنا.", icon: `<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>` },
+      { t: "تركيب وتدريب", d: "نركّبلك البرنامج وندرّبك عليه.", icon: `<rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>` },
+      { t: "ابدأ البيع", d: "سجّل الأصناف وابدأ الكاشير فوراً.", icon: `<circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>` },
+      { t: "تابع أرباحك", d: "شوف التقارير والصندوق والأرباح.", icon: `<path d="M3 3v18h18"/><polyline points="7 14 11 10 14 13 19 7"/><polyline points="15 7 19 7 19 11"/>` }
+    ];
+
+    const featuresData = [
+      { t: "بيع سريع (كاشير)", d: "أصناف قدامك، باركود، وزر إتمام بيع فوري.", icon: `<path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>` },
+      { t: "مفرق وجملة وذمم", d: "بيع نقدي أو آجل وربط الفاتورة بالعميل.", icon: `<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/>` },
+      { t: "مخزون وباركود و QR", d: "توليد وطباعة باركود، تنبيه نقص، وجرد.", icon: `<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>` },
+      { t: "موردين ومشتريات", d: "فواتير شراء وتحديث تلقائي للكميات.", icon: `<rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>` },
+      { t: "فواتير ومرتجعات", d: "أرشيف بالتقويم وبحث وإرجاع سريع.", icon: `<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1-2-1z"/><path d="M15 11H9"/><polyline points="11 9 9 11 11 13"/><path d="M9 16h6"/>` },
+      { t: "صندوق وأرباح ونسخ احتياطي", d: "رصيد الصندوق، صافي الربح، ونسخ ZIP آمنة.", icon: `<path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M9 14l2 2 4-4"/>` }
+    ];
+
+    const screensData = [
+      { id:"01", n:"1",  img:"1797600436532.jpg",  cat:"inventory", t:"تفاصيل الصنف | إدارة المخزون والأسعار", d:"بحث بالباركود، تصفية المخزون، وعرض الكمية، الحد الأدنى، سعر الشراء والبيع، وربح الوحدة وقيمة المخزون.", c:["تفاصيل كاملة","ربح الوحدة","قيمة المخزون"] },
+      { id:"02", n:"2",  img:"1797600500728.jpg",  cat:"settings",  t:"النسخ الاحتياطي | حماية البيانات واستعادة الملفات", d:"إنشاء نسخة ZIP جديدة، عرض النسخ السابقة بالتاريخ والحجم، استعادة أو حذف بسهولة.", c:["نسخ ZIP","استعادة سريعة","حماية البيانات"] },
+      { id:"03", n:"3",  img:"1797600048706.jpg",  cat:"finance",   t:"المصاريف والموظفين | إدارة التكاليف والمصروفات المتكررة", d:"إضافة مصروف سريع بالفئة والوصف والمبلغ، تحديد التكرار (مرة/يومي/أسبوعي/شهري/سنوي)، وفصل الرواتب عن المصاريف.", c:["إضافة مصروف","مصاريف متكررة","فصل الرواتب"] },
+      { id:"04", n:"4",  img:"1797600256434.jpg",  cat:"settings",  t:"إضافة موظف | إدارة الرواتب والموظفين", d:"تسجيل الاسم والهاتف والوظيفة والراتب، تحديد نوع الراتب (شهري/أسبوعي/سنوي) واحتسابه تلقائياً بالتقارير.", c:["بيانات الموظف","نوع الراتب","احتساب تلقائي"] },
+      { id:"05", n:"5",  img:"1797600315818.jpg",  cat:"invoices",  t:"العملاء | إدارة الحسابات والديون", d:"بحث وتصفية سريعة (الكل، علينا دين، ما علينا دين)، ملفات العملاء مع اتصال، تعديل، كشف حساب، وحذف.", c:["فلترة الديون","ملفات العملاء","كشف حساب"] },
+      { id:"06", n:"6",  img:"1797599992367.jpg",  cat:"purchases", t:"أرشيف فواتير الشراء | متابعة المشتريات والموردين", d:"بحث سريع برقم الفاتورة أو المورد، تصفية حسب اليوم/الأمس/الكل، وعرض المبالغ وعدد الفواتير.", c:["بحث بالمورد","تصفية زمنية","عدد الفواتير"] },
+      { id:"07", n:"7",  img:"1797600035388.jpg",  cat:"finance",   t:"الأرباح والخسائر | متابعة صافي الربح والإيرادات والمصاريف", d:"بطاقة صافي الربح بالدولار والليرة، تصفية اليوم/الأسبوع/الشهر/السنة/الكل، وتفصيل الإيرادات نقد vs آجل والمصاريف.", c:["صافي الربح","عرض مزدوج","نقد وآجل"] },
+      { id:"08", n:"8",  img:"1797600043934.jpg",  cat:"finance",   t:"الصندوق | إدارة السيولة والإيداعات والسحوبات", d:"متابعة رصيد الصندوق بالدولار والليرة، أزرار إيداع وسحب، تقويم حركة يومي، وسجل الإيداعات والسحوبات.", c:["رصيد لحظي","إيداع وسحب","تقويم يومي"] },
+      { id:"09", n:"9",  img:"1797599956703.jpg",  cat:"invoices",  t:"أرشيف الفواتير | نقطة البيع السريع وبيع العملاء", d:"تقويم يومي (اليوم/الأمس/الكل)، بحث برقم الفاتورة أو اسم العميل، وعرض حالة الفاتورة (عادي/مرتجع).", c:["تقويم يومي","بحث فوري","حالة الفاتورة"] },
+      { id:"10", n:"10", img:"1797599972713.jpg", cat:"invoices",  t:"المرتجعات | إدارة وإرجاع المبيعات والفواتير", d:"بحث بمسح الباركود أو رقم الفاتورة (يدعم USB/Bluetooth)، إرجاع كامل أو أصناف محددة، وتتبع يومي.", c:["قارئ USB/Bluetooth","إرجاع كامل/جزئي","إجمالي المرتجعات"] },
+      { id:"11", n:"11", img:"1797599980508.jpg", cat:"purchases", t:"فاتورة شراء من مورد | إدارة المشتريات والمخزون", d:"اختيار المورد، إضافة أصناف جديدة أو موجودة، أسعار الشراء/البيع/الجملة، طريقة الدفع، وتحديث فوري للكميات.", c:["ربط المورد","3 أسعار","تحديث الكميات"] },
+      { id:"12", n:"12", img:"1797598767801.jpg", cat:"inventory", t:"الجردة | جرد المخزون ومطابقة الكميات", d:"تصفية (الكل/متوفر/منخفض/نفذ)، إجمالي الكمية وعدد الأصناف، وزر جرد لمطابقة الكمية وتحديثها فوراً.", c:["تصفية الحالة","مطابقة الكمية","تحديث فوري"] },
+      { id:"13", n:"13", img:"1797598814970.jpg", cat:"inventory", t:"الباركود | توليد وطباعة الباركود ورموز QR", d:"توليد فوري لباركود Code 128 و QR Code، ربط تلقائي بالأصناف والأسعار، ومعاينة جاهزة للطباعة.", c:["Code 128","QR Code","جاهز للطباعة"] },
+      { id:"14", n:"14", img:"1797599700724.jpg", cat:"purchases", t:"الموردين | إدارة الحسابات والالتزامات", d:"بحث وتصفية (الكل، علينا دين، ما علينا دين)، بطاقات الموردين مع اتصال، تعديل، كشف حساب، وحذف.", c:["فلترة الديون","كشف حساب","اتصال مباشر"] },
+      { id:"15", n:"15", img:"1797597495572.jpg", cat:"pos",       t:"البيع السريع | واجهة خدمة العملاء بسرعة وكفاءة", d:"شبكة أصناف فورية بالكميات والأسعار بالدولار والليرة، مسح باركود، سلة جانبية، تبديل عملة، خصم، وإتمام البيع.", c:["شبكة أصناف","مسح باركود","إتمام بيع"] },
+      { id:"16", n:"16", img:"1797597960798.jpg", cat:"pos",       t:"البيع للعملاء | مفرق / جملة / ذمم", d:"اختيار العميل ونوع البيع (تجربة/جملة)، ودعم أنماط الدفع: نقدي (كاش) أو آجل (ذمم/دين).", c:["ربط العميل","مفرق وجملة","نقدي أو ذمم"] },
+      { id:"17", n:"17", img:"1797598638260.jpg", cat:"inventory", t:"إضافة صنف جديد | المنتجات والأسعار والكميات", d:"الاسم، الباركود، التصنيف، المورد، عملة الشراء، أسعار الشراء والبيع والجملة، حد الطلب، والكمية.", c:["باركود وتصنيف","3 أسعار","تنبيه حد الطلب"] },
+      { id:"18", n:"18", img:"IMG-20261222-WA0020.jpg", cat:"finance",   t:"الخسائر والتالف | تسجيل وتتبع المواد التالفة", d:"نافذة تسجيل خسارة (بحث بالباركود/الاسم، الكمية، السبب)، تصفية يومية/شهرية، وإجمالي الخسائر.", c:["تسجيل خسارة","أسباب التلف","إجمالي الخسائر"] },
+      { id:"19", n:"19", img:"IMG-20261222-WA0017.jpg", cat:"settings",  t:"إعدادات الفاتورة | تخصيص الهوية والتصميم", d:"رفع شعار المحل، الاسم والهاتف والعنوان وملاحظة الفاتورة، اختيار القالب (كلاسيكي/عصري/بسيط/ذهبي) واللون.", c:["رفع الشعار","4 قوالب","ألوان مخصصة"] },
+      { id:"20", n:"20", img:"IMG-20261222-WA0019.jpg", cat:"settings",  t:"الإعدادات العامة | تهيئة النظام والخيارات", d:"تفعيل الدولار والليرة وتحديد سعر الصرف، ملاحظات الفاتورة، فحص التحديثات، وساعة بدء اليوم.", c:["سعر الصرف","دولار + ل.ل","تحديثات النظام"] }
+    ];
+
+    const categories = {
+      all: "الكل (20)",
+      pos: "الكاشير والبيع",
+      inventory: "المخزون والباركود",
+      purchases: "المشتريات والموردين",
+      invoices: "الفواتير والعملاء",
+      finance: "المالية والتقارير",
+      settings: "الإعدادات والنظام"
+    };
+
+    const guideData = [
+      {
+        key:"setup", tab:"1. الإعداد",
+        steps:[["تسجيل الدخول","افتح البرنامج وسجّل الدخول."],["الإعدادات العامة","فعّل الدولار والليرة وحدّد سعر الصرف."],["إعدادات الفاتورة","ارفع الشعار وأدخل اسم المحل واختر القالب."],["النسخ الاحتياطي","أنشئ نسخة ZIP دورية لحماية بياناتك."]]
+      },
+      {
+        key:"pos", tab:"2. الكاشير",
+        steps:[["البيع السريع","اختر الأصناف أو امسح الباركود وأتمم البيع."],["بيع العملاء","اختر العميل ونوع البيع والدفع (كاش/ذمم)."],["أرشيف الفواتير","راجع الفواتير من الأرشيف أو التقويم."],["المرتجعات","امسح الفاتورة وأرجع كامل أو جزء."]]
+      },
+      {
+        key:"stock", tab:"3. المخزون",
+        steps:[["إضافة صنف","الاسم، التصنيف، المورد، الأسعار، الكمية."],["تفاصيل الصنف","راجع المخزون والربح لكل قطعة."],["الباركود","ولّد واطبع Code 128 أو QR."],["الجردة وشراء المورد","طابق الكميات وأضف فواتير الشراء."]]
+      },
+      {
+        key:"finance", tab:"4. المالية",
+        steps:[["الصندوق","سجّل الإيداعات والسحوبات."],["المصاريف والموظفين","أضف الرواتب والمصاريف المتكررة."],["الأرباح والخسائر","تابع صافي الربح والإيرادات."],["الخسائر والتالف","سجّل التالف مع السبب."]]
+      }
+    ];
+
+    const lifeFeatures = [
+      "نقطة البيع السريع + طباعة الفواتير",
+      "بيع المفرق والجملة والذمم للعملاء",
+      "المخزون وتفاصيل الصنف والباركود و QR والجرد",
+      "الموردين وفواتير الشراء وأرشيف المشتريات",
+      "العملاء والديون والمرتجعات وأرشيف الفواتير",
+      "الصندوق والأرباح والخسائر",
+      "المصاريف والموظفين وإضافة الموظفين والخسائر",
+      "النسخ الاحتياطي ZIP واستعادة البيانات",
+      "دعم الدولار والليرة + واجهة عربية",
+      "استخدام مدى الحياة — بدون تجديد سنوي"
+    ];
+
+    let activeCat = "all";
+    let activeGuide = "setup";
+
+    function renderSteps() {
+      document.getElementById("stepsGrid").innerHTML = stepsData.map((s, i) => `
+        <div class="simple-card">
+          <div class="step-index">${i + 1}</div>
+          <div class="icon-badge" style="width:52px;height:52px;border-radius:15px">
+            <svg viewBox="0 0 24 24">${s.icon}</svg>
+          </div>
+          <h4>${s.t}</h4>
+          <p>${s.d}</p>
+        </div>
+      `).join("");
+    }
+
+    function renderFeatures() {
+      document.getElementById("featuresGrid").innerHTML = featuresData.map(f => `
+        <div class="feature-card">
+          <div class="icon-badge"><svg viewBox="0 0 24 24">${f.icon}</svg></div>
+          <h3>${f.t}</h3>
+          <p>${f.d}</p>
+        </div>
+      `).join("");
+    }
+
+    function renderFilters() {
+      document.getElementById("filterBar").innerHTML = Object.keys(categories).map(k => `
+        <button class="filter-btn ${activeCat === k ? "active" : ""}" onclick="setCat('${k}')">
+          ${categories[k]}
+        </button>
+      `).join("");
+    }
+
+    function setCat(c) { activeCat = c; renderFilters(); renderScreens(); }
+
+    function renderScreens() {
+      const list = activeCat === "all" ? screensData : screensData.filter(s => s.cat === activeCat);
+      document.getElementById("screensGrid").innerHTML = list.map(s => `
+        <article class="screen-card">
+          <div class="screen-media">
+            <span class="screen-cat-tag">${categories[s.cat]}</span>
+            <img src="${s.img}" alt="${s.t}" loading="lazy" data-n="${s.n}"
+                 onclick="openLightbox('${s.id}')"
+                 onerror="tryAltExt(this)">
+          </div>
+          <div class="screen-body">
+            <h3>${s.n}. ${s.t}</h3>
+            <p>${s.d}</p>
+            <div class="screen-highlights">${s.c.map(c => `<span class="chip">${c}</span>`).join("")}</div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function tryAltExt(imgEl) {
+      const step = imgEl.dataset.step || "0";
+      const n = imgEl.dataset.n;
+      const exts = ["jpg", "png", "jpeg", "webp"];
+      const next = parseInt(step, 10) + 1;
+      if (next < exts.length) {
+        imgEl.dataset.step = next;
+        imgEl.src = `images/${n}.${exts[next]}`;
+      } else {
+        const item = screensData.find(x => x.n === n);
+        const fallback = document.createElement("div");
+        fallback.className = "fallback-preview";
+        fallback.innerHTML = `
+          <div>YG&AS • ${n}</div>
+          <strong>${item ? item.t : ""}</strong>
+          <span style="font-size:0.75rem;color:#94A3B8">ضع الصورة في images/${n}.jpg</span>
+        `;
+        imgEl.replaceWith(fallback);
+      }
+    }
+
+    function openLightbox(id) {
+      const s = screensData.find(x => x.id === id);
+      if (!s) return;
+      const lbImg = document.getElementById("lbImg");
+      lbImg.onerror = function () {
+        this.onerror = null;
+        this.src = "IMG-20261222-WA0018.jpg";
+      };
+      lbImg.src = s.img;
+      document.getElementById("lbTitle").textContent = s.n + ". " + s.t;
+      document.getElementById("lbDesc").textContent = s.d;
+      document.getElementById("lightbox").classList.add("open");
+    }
+    function closeLightbox() { document.getElementById("lightbox").classList.remove("open"); }
+
+    function renderGuide() {
+      document.getElementById("guideTabs").innerHTML = guideData.map(g => `
+        <button class="guide-tab ${activeGuide === g.key ? "active" : ""}" onclick="setGuide('${g.key}')">
+          ${g.tab}
+        </button>
+      `).join("");
+      const active = guideData.find(g => g.key === activeGuide);
+      document.getElementById("guideContent").innerHTML = active.steps.map((st, i) => `
+        <div class="guide-step">
+          <div class="step-num">${i + 1}</div>
+          <div><h4>${st[0]}</h4><p>${st[1]}</p></div>
+        </div>
+      `).join("");
+    }
+    function setGuide(k) { activeGuide = k; renderGuide(); }
+
+    function renderLifeFeatures() {
+      document.getElementById("lifeFeatures").innerHTML = lifeFeatures.map(f => `
+        <li>
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>${f}</span>
+        </li>
+      `).join("");
+    }
+
+    function openMenu() {
+      document.getElementById("mobileMenu").classList.add("open");
+      document.body.classList.add("menu-open");
+    }
+    function closeMenu() {
+      document.getElementById("mobileMenu").classList.remove("open");
+      document.body.classList.remove("menu-open");
+    }
+
+    function copyText(txt) {
+      const done = () => showToast("تم نسخ الرقم ✅");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(done).catch(done);
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        ta.remove();
+        done();
+      }
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    const sections = ["home", "features", "screens", "guide", "pricing", "contact"];
+    function updateActiveNav() {
+      const y = window.scrollY + 120;
+      let current = "home";
+      sections.forEach(id => {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= y) current = id;
+      });
+      document.querySelectorAll(".nav-link").forEach(a => {
+        a.classList.toggle("active", a.getAttribute("href") === "#" + current);
+      });
+      document.getElementById("backTop").classList.toggle("show", window.scrollY > 400);
+    }
+    window.addEventListener("scroll", updateActiveNav, { passive: true });
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") { closeLightbox(); closeMenu(); }
+    });
+
+    renderSteps();
+    renderFeatures();
+    renderFilters();
+    renderScreens();
+    renderGuide();
+    renderLifeFeatures();
+    updateActiveNav();
+  </script>
+</body>
+</html>
